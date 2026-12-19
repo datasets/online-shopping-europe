@@ -98,7 +98,7 @@
     {
       "name": "trend",
       "title": "Two in three people in the EU now shop online, up from one in five in 2007; Romania rose from 3% in 2008 to 48%",
-      "description": "People aged 16-74 who bought something online in the previous three months, percent, 2002-2026, for the EU and four countries (Eurostat; tables change in 2020).",
+      "description": "People aged 16-74 who bought something online in the previous three months, percent, 2002-2026, for the EU and four countries (Eurostat). Series break in 2021 for the EU, Ireland and Germany (Eurostat flag).",
       "resources": [
         "shares"
       ],
