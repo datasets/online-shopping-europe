@@ -1,4 +1,4 @@
-The share of people aged 16 to 74 who bought something online in the previous three months, for each European country and the EU, every year since 2002, from Eurostat's ICT usage survey. In the EU it rose from 20% in 2007 to 65% in 2026; among EU countries in 2026 it ranged from 88% in Ireland to 44% in Bulgaria.
+Two in three people in the EU shopped online in the past three months in 2026, up from one in five in 2007; Ireland leads at 88% and Bulgaria trails at 44%. The share of people aged 16 to 74 who bought something online in the previous three months, for each European country and the EU, every year since 2002, from Eurostat's ICT usage survey.
 
 Updated annually (see Upkeep).
 
