@@ -1,0 +1,198 @@
+{
+  "name": "online-shopping-europe",
+  "title": "Online shopping in Europe by country",
+  "description": "The share of people aged 16 to 74 who bought something online in the previous three months, for each European country and the EU, every year since 2002, from Eurostat's ICT usage survey. In the EU it rose from 20% in 2007 to 65% in 2026; among EU countries in 2026 it ranged from 88% in Ireland to 44% in Bulgaria.",
+  "keywords": [
+    "online shopping",
+    "e-commerce",
+    "internet purchases",
+    "eurostat",
+    "digital economy",
+    "europe"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 (Eurostat reuse policy)",
+      "path": "https://ec.europa.eu/eurostat/about-us/policies/copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Internet purchases by individuals (2020 onwards), isoc_ec_ib20",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ec_ib20/default/table"
+    },
+    {
+      "title": "Eurostat, Internet purchases by individuals (2002-2019), isoc_ec_ibuy",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/isoc_ec_ibuy/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 430,
+    "gate": {
+      "resources": {
+        "shares": {
+          "minRows": 800,
+          "key": [
+            "geo",
+            "year"
+          ]
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/online-shopping-europe.csv",
+      "name": "shares",
+      "title": "Share of people aged 16-74 who bought online in the last 3 months, by country and year, 2002-2026",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "geo",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Survey year."
+          },
+          {
+            "name": "geo",
+            "type": "string",
+            "description": "Eurostat area code (EU27_2020 is the European Union of 27 countries; EL is Greece, UK the United Kingdom)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or EU name."
+          },
+          {
+            "name": "share_pct",
+            "type": "number",
+            "description": "People aged 16 to 74 whose last online purchase was in the three months before the survey, percent of all people aged 16 to 74.",
+            "unit": "percent"
+          },
+          {
+            "name": "flag",
+            "type": "string",
+            "description": "Eurostat flag: break in series, estimated, low reliability or provisional (blank if none)."
+          },
+          {
+            "name": "table",
+            "type": "string",
+            "description": "Eurostat table the value comes from: '2002-2019 table' (isoc_ec_ibuy) or '2020 onwards table' (isoc_ec_ib20)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "trend",
+      "title": "Two in three people in the EU now shop online, up from one in five in 2007; Romania rose from 3% in 2008 to 48%",
+      "description": "People aged 16-74 who bought something online in the previous three months, percent, 2002-2026, for the EU and four countries (Eurostat; tables change in 2020).",
+      "resources": [
+        "shares"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": {
+              "field": "geo",
+              "oneOf": [
+                "EU27_2020",
+                "IE",
+                "DE",
+                "IT",
+                "RO"
+              ]
+            }
+          },
+          {
+            "calculate": "toNumber(datum.share_pct)",
+            "as": "s"
+          },
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "y"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "y",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d"
+            },
+            "scale": {
+              "zero": false
+            }
+          },
+          "y": {
+            "field": "s",
+            "type": "quantitative",
+            "title": "Bought online in last 3 months (% of people 16-74)",
+            "scale": {
+              "domain": [
+                0,
+                100
+              ]
+            }
+          },
+          "color": {
+            "field": "country",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Ireland",
+                "Germany",
+                "European Union (27)",
+                "Italy",
+                "Romania"
+              ],
+              "range": [
+                "#059669",
+                "#9ca3af",
+                "#111827",
+                "#2563eb",
+                "#b91c1c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "title": "Area"
+            },
+            {
+              "field": "y",
+              "title": "Year"
+            },
+            {
+              "field": "s",
+              "title": "%",
+              "format": ".0f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
