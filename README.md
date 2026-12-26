@@ -1,4 +1,4 @@
-Two in three people in the EU shopped online in the past three months in 2026, up from one in five in 2007; Ireland leads at 88% and Bulgaria trails at 44%. The share of people aged 16 to 74 who bought something online in the previous three months, for each European country and the EU, every year since 2002, from Eurostat's ICT usage survey.
+Two in three people in the EU shopped online in the past three months in 2026, up from one in five in 2007; among EU countries Ireland leads at 88% and Bulgaria trails at 44%. Montenegro, outside the EU, is lower still at 33%. The share of people aged 16 to 74 who bought something online in the previous three months, for 38 European countries and the EU, yearly since 2002 (the EU from 2007), from Eurostat's ICT usage survey.
 
 Updated annually (see Upkeep).
 
@@ -17,7 +17,7 @@ One row per area (38 countries plus the EU of 27) and survey year, 2002 to 2026:
 ## Caveats
 
 - **Two tables.** Eurostat changed the survey's questions in 2020; values from 2020 come from table isoc_ec_ib20 and earlier ones from isoc_ec_ibuy. Treat the 2019-2020 step with care.
-- **Breaks and estimates** are flagged (`flag`), for example Germany and Ireland in 2021.
+- **Breaks and estimates** are flagged (`flag`), for example the breaks in 2021 for the EU, Germany and Ireland.
 - **Survey estimates** for people aged 16 to 74, not purchases or spending: someone who bought once counts the same as a daily shopper.
 - **United Kingdom** data stop in 2020.
 
@@ -25,7 +25,7 @@ One row per area (38 countries plus the EU of 27) and survey year, 2002 to 2026:
 
 Source: Eurostat, Internet purchases by individuals, tables isoc_ec_ib20 (2020 onwards, https://ec.europa.eu/eurostat/databrowser/view/isoc_ec_ib20/default/table) and isoc_ec_ibuy (2002-2019, https://ec.europa.eu/eurostat/databrowser/view/isoc_ec_ibuy/default/table); indicator I_BUY3, all individuals, percent.
 
-Licence: Creative Commons Attribution 4.0, under Eurostat's reuse policy (https://ec.europa.eu/eurostat/about-us/policies/copyright). Please credit Eurostat.
+Licence: Creative Commons Attribution 4.0, under Eurostat's reuse policy (https://ec.europa.eu/eurostat/help/copyright-notice). Please credit Eurostat.
 
 ## Upkeep
 
